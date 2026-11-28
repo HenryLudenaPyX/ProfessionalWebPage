@@ -1,0 +1,68 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout title="404 - Flag Not Found">
+  <section class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center bg-gradient-to-b from-cyber-bg to-cyber-dark px-6 py-12 overflow-hidden">
+    <!-- Efecto sutil de scanlines -->
+    <div
+      class="pointer-events-none absolute inset-0 opacity-25"
+      style="background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.03), rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px);"
+    ></div>
+
+    <div class="relative z-10 max-w-2xl w-full glass-card rounded-2xl p-8 sm:p-10 flex flex-col items-center text-center border border-cyber-cyan/40 shadow-[0_0_30px_rgba(0,171,240,0.15)]">
+      <!-- Imagen del Golden sin círculo, solo brillo cian en la silueta -->
+      <img
+        src="/images/Golden_404.png"
+        alt="Golden Retriever Hacker - 404"
+        class="w-52 h-52 sm:w-800 sm:h-60 mb-4 object-contain opacity-90 drop-shadow-[0_0_25px_rgba(0,171,240,0.5)]"
+      />
+
+      <!-- Código de error estilo terminal -->
+      <p class="font-mono text-cyber-cyan text-sm tracking-widest uppercase">
+        [ ERR_404 :: TARGET_UNREACHABLE ]
+      </p>
+
+      <h1 id="error-title" class="font-mono text-4xl sm:text-5xl font-bold text-cyber-sky mt-2">
+        &gt; 404: Flag Not Found
+      </h1>
+
+      <p id="error-desc" class="text-cyber-subtext text-base sm:text-lg leading-relaxed mt-4 max-w-lg">
+        Looks like this route doesn't exist or the asset was moved to another directory. Even our best K-9 unit couldn't sniff it out.
+      </p>
+
+      <!-- Botón de retorno -->
+      <a
+        id="home-btn"
+        href="/en/"
+        class="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-cyber-cyan text-cyber-bg font-mono font-semibold border-2 border-cyber-cyan hover:bg-transparent hover:text-cyber-cyan transition-all duration-300 shadow-[0_0_15px_rgba(0,171,240,0.35)]"
+      >
+        &larr; cd /home
+      </a>
+    </div>
+  </section>
+
+  <!-- Script para adaptar el idioma según la URL fallida o la página anterior -->
+  <script>
+    function localize404() {
+      const path = window.location.pathname;
+      const fromSpanish = document.referrer.includes('/es');
+      const isSpanish = path.startsWith('/es') || (!path.startsWith('/en') && fromSpanish);
+
+      const title = document.getElementById('error-title');
+      const desc = document.getElementById('error-desc');
+      const btn = document.getElementById('home-btn') as HTMLAnchorElement | null;
+
+      if (isSpanish && title && desc && btn) {
+        title.textContent = '> 404: Bandera No Encontrada';
+        desc.textContent =
+          'Parece que esta ruta no existe o el recurso fue movido a otro directorio. Ni siquiera nuestra unidad K-9 pudo rastrearlo.';
+        btn.href = '/es/';
+        btn.textContent = '← cd /inicio';
+      }
+    }
+
+    localize404();
+    document.addEventListener('astro:page-load', localize404);
+  </script>
+</MainLayout>

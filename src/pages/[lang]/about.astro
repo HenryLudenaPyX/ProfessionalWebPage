@@ -1,0 +1,95 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { useTranslations, type Lang } from '../../i18n/utils';
+import { aboutContent, coreFocus, certifications } from '../../data/profile';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'es' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = useTranslations(lang);
+const content = aboutContent[lang];
+---
+
+<MainLayout title={t('nav.about')}>
+  <section class="min-h-[calc(100vh-5rem)] bg-gradient-to-b from-cyber-deep to-cyber-dark py-14 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h1 class="font-mono text-3xl sm:text-5xl font-bold text-cyber-sky mb-10 tracking-wide">
+        {content.title}
+      </h1>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- LEFT COLUMN: Biography -->
+        <article class="lg:col-span-7 glass-card rounded-2xl p-8 space-y-4">
+          <div>
+            <h2 class="text-3xl font-bold text-cyber-sky">Henry Ludeña</h2>
+            <p class="font-mono text-cyber-muted mt-1">{content.subtitle}</p>
+          </div>
+
+          {content.paragraphs.map((p) => (
+            <p class="text-cyber-subtext leading-relaxed">{p}</p>
+          ))}
+
+          <p class="text-cyber-subtext leading-relaxed pt-2 border-t border-white/10">
+            <strong class="text-cyber-cyan">{content.currentLabel}</strong> {content.currentText}
+          </p>
+        </article>
+
+        <!-- RIGHT COLUMNS: Core Focus, achievements and certifications -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- CORE FOCUS -->
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="font-mono text-xl font-bold text-cyber-text mb-4 flex items-center gap-2">
+              <span class="text-cyber-cyan">&gt;_</span> {content.focusTitle}
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {coreFocus.map((tag) => (
+                <span class="px-3 py-1.5 rounded-full text-sm bg-white/5 border border-white/10 text-cyber-text">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <!-- ACHIEVEMENTS -->
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="font-mono text-xl font-bold text-cyber-text mb-4">
+              <span class="text-cyber-cyan">★</span> {content.achievementsTitle}
+            </h3>
+            <ul class="space-y-3 text-sm text-cyber-subtext">
+              {content.achievements.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyber-cyan font-bold mt-0.5">▹</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Certifications -->
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="font-mono text-xl font-bold text-cyber-text mb-4">
+              <span class="text-cyber-cyan">✓</span> {content.certsTitle}
+            </h3>
+            <ul class="space-y-3 text-sm">
+              {certifications.map((cert) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyber-cyan font-bold mt-0.5">▹</span>
+                  <a
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-cyber-subtext hover:text-cyber-cyan transition-colors underline-offset-4 hover:underline"
+                  >
+                    {cert.name} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

@@ -1,0 +1,45 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import WriteupFilter from '../../components/react/WriteupFilter';
+import { useTranslations, type Lang } from '../../i18n/utils';
+import { writeups } from '../../data/writeups';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'es' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = useTranslations(lang);
+---
+
+<MainLayout title={t('nav.writeups')}>
+  <section class="min-h-[calc(100vh-5rem)] bg-gradient-to-b from-cyber-slate to-cyber-bg py-14 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-10">
+        <h1 class="font-mono text-3xl sm:text-5xl font-bold text-cyber-sky tracking-wide">
+          &gt; Writeups
+        </h1>
+        <p class="font-mono text-cyber-muted mt-2 text-base sm:text-lg">
+          HackTheBox, TryHackMe, CTFs &amp; Active Directory Labs
+        </p>
+      </div>
+
+      <WriteupFilter client:load items={writeups} lang={lang} />
+
+      <!-- Button for the full repository -->
+      <div class="mt-14 text-center">
+        <p class="font-mono text-cyber-subtext mb-4">
+          {lang === 'en' ? 'Want to see the full collection?' : '¿Quieres ver la colección completa?'}
+        </p>
+        <a
+          href="https://github.com/HenryLudenaPyX"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-mono font-semibold border-2 border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg transition-all duration-300 shadow-[0_0_15px_rgba(0,171,240,0.15)]"
+        >
+          {lang === 'en' ? 'View Complete Archive →' : 'Ver Archivo Completo →'}
+        </a>
+      </div>
+    </div>
+  </section>
+</MainLayout>

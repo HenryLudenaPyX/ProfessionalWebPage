@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* 1. Design Tokens */
+@theme {
+  --color-cyber-bg: #081b29;
+  --color-cyber-dark: #020617;
+  --color-cyber-deep: #0a2f45;
+  --color-cyber-slate: #0f172a;
+  --color-cyber-cyan: #00abf0;
+  --color-cyber-sky: #38bdf8;
+  --color-cyber-muted: #51a1c6;
+  --color-cyber-text: #ededed;
+  --color-cyber-subtext: #cbd5e1;
+
+  --font-sans: 'Poppins', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+/* 2. Base Styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cyber-dark);
+    color: var(--color-cyber-text);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--color-cyber-bg);
+  }
+}
+
+/* 3. Reusable Classes (Glassmorphism y Scrollbar) */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 171, 240, 0.4);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 171, 240, 0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00abf0;
+}

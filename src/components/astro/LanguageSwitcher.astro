@@ -1,0 +1,17 @@
+---
+import { getLangFromUrl } from '../../i18n/utils';
+
+const currentLang = getLangFromUrl(Astro.url);
+const targetLang = currentLang === 'en' ? 'es' : 'en';
+
+// Replace /en or /es at the beginning of the path
+const targetPath = Astro.url.pathname.replace(/^\/(en|es)/, `/${targetLang}`);
+---
+
+<a
+  href={targetPath}
+  class="font-mono text-sm font-semibold px-3 py-1.5 rounded border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg transition-all duration-300 shadow-[0_0_10px_rgba(0,171,240,0.2)] hover:shadow-[0_0_15px_rgba(0,171,240,0.5)]"
+  aria-label="Switch language"
+>
+  {targetLang.toUpperCase()}
+</a>

@@ -1,0 +1,48 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import ProjectShowcase from '../../components/react/ProjectShowcase';
+import { useTranslations, type Lang } from '../../i18n/utils';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'es' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = useTranslations(lang);
+---
+
+<MainLayout title={t('nav.projects')}>
+  <section class="min-h-[calc(100vh-5rem)] bg-gradient-to-b from-cyber-dark to-cyber-slate py-14 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-10">
+        <h1 class="font-mono text-3xl sm:text-5xl font-bold text-cyber-sky tracking-wide">
+          &gt; {t('nav.projects')}
+        </h1>
+        <p class="font-mono text-cyber-muted mt-2 text-base sm:text-lg">
+          {lang === 'en'
+            ? 'Security tools, technical labs, and software engineering builds'
+            : 'Herramientas de seguridad, laboratorios técnicos y desarrollo de software'}
+        </p>
+      </div>
+
+      <ProjectShowcase client:load items={projects} lang={lang} />
+
+      <div class="mt-14 text-center">
+        <p class="font-mono text-cyber-subtext mb-4">
+          {lang === 'en'
+            ? 'Looking for more source code or repositories?'
+            : '¿Buscas más código fuente o repositorios?'}
+        </p>
+        <a
+          href="https://github.com/HenryLudenaPyX?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-mono font-semibold border-2 border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg transition-all duration-300 shadow-[0_0_15px_rgba(0,171,240,0.15)]"
+        >
+          {lang === 'en' ? 'Explore All Projects →' : 'Explorar Todos los Proyectos →'}
+        </a>
+      </div>
+    </div>
+  </section>
+</MainLayout>

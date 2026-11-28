@@ -1,0 +1,116 @@
+---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: `/${lang}/`, label: t('nav.home') },
+  { href: `/${lang}/about`, label: t('nav.about') },
+  { href: `/${lang}/writeups`, label: t('nav.writeups') },
+  { href: `/${lang}/projects`, label: t('nav.projects') },
+];
+
+function isActive(href: string) {
+  if (href === `/${lang}/`) {
+    return currentPath === `/${lang}` || currentPath === `/${lang}/`;
+  }
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="fixed top-0 left-0 w-full z-50 bg-cyber-bg/85 backdrop-blur-md border-b border-white/5">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href={`/${lang}/`} class="text-2xl font-bold text-cyber-text tracking-tight hover:text-cyber-cyan transition-colors">
+      Henry<span class="text-cyber-cyan">.</span>
+    </a>
+
+    <nav class="flex items-center gap-4 sm:gap-8">
+      <!-- Enlaces escritorio -->
+      <ul class="hidden sm:flex items-center gap-6 md:gap-8">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class:list={[
+                'text-base font-medium transition-colors duration-200',
+                isActive(link.href)
+                  ? 'text-cyber-cyan'
+                  : 'text-cyber-text hover:text-cyber-cyan',
+              ]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <LanguageSwitcher />
+
+      <!-- Botón hamburguesa (solo móvil) -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        class="sm:hidden p-2 rounded-lg border border-white/10 text-cyber-text hover:border-cyber-cyan hover:text-cyber-cyan transition-colors cursor-pointer"
+      >
+        <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Menú desplegable móvil -->
+  <div
+    id="mobile-menu"
+    class="hidden sm:hidden bg-cyber-dark/95 backdrop-blur-lg border-b border-white/10 px-6 py-4"
+  >
+    <ul class="flex flex-col gap-3">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class:list={[
+              'block py-2 px-3 rounded-lg font-mono text-base transition-colors',
+              isActive(link.href)
+                ? 'bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/30'
+                : 'text-cyber-text hover:bg-white/5 hover:text-cyber-cyan',
+            ]}
+          >
+            &gt; {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<script>
+  function setupMobileMenu() {
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    if (!btn || !menu || !iconOpen || !iconClose) return;
+
+    const toggleMenu = () => {
+      const isHidden = menu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    };
+
+    btn.onclick = toggleMenu;
+  }
+
+  // Se ejecuta en la carga inicial y en cada transición SPA de <ClientRouter />
+  document.addEventListener('astro:page-load', setupMobileMenu);
+</script>
