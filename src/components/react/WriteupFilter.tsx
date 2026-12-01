@@ -24,7 +24,7 @@ export default function WriteupFilter({ items, lang }: WriteupFilterProps) {
   const [platform, setPlatform] = useState<string>('All');
   const [difficulty, setDifficulty] = useState<'All' | Difficulty>('All');
 
-  // Plataformas generadas automáticamente desde tus datos
+  // Platforms automatically from the data, with "All" as the first option. Using useMemo to avoid recalculating on every render.
   const platforms = useMemo(() => {
     const unique = new Set<string>(items.map((item) => item.platform));
     return ['All', ...Array.from(unique)];
@@ -53,7 +53,7 @@ export default function WriteupFilter({ items, lang }: WriteupFilterProps) {
 
   return (
     <div className="space-y-8">
-      {/* Barra de controles */}
+      {/* Control Bar */}
       <div className="glass-card rounded-2xl p-5 flex flex-col gap-4">
         <div className="relative">
           <input
@@ -80,7 +80,7 @@ export default function WriteupFilter({ items, lang }: WriteupFilterProps) {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
-          {/* Filtro Plataforma */}
+          {/* Platform Filter */}
           <div className="flex flex-wrap gap-2">
             {platforms.map((p) => (
               <button
@@ -98,7 +98,7 @@ export default function WriteupFilter({ items, lang }: WriteupFilterProps) {
             ))}
           </div>
 
-          {/* Filtro Dificultad */}
+          {/* Difficulty Filter */}
           <div className="flex flex-wrap gap-2">
             {difficulties.map((d) => (
               <button
@@ -118,7 +118,7 @@ export default function WriteupFilter({ items, lang }: WriteupFilterProps) {
         </div>
       </div>
 
-      {/* Grid de resultados */}
+      {/* Results Grid */}
       {filtered.length === 0 ? (
         <div className="text-center py-14 font-mono text-cyber-subtext glass-card rounded-2xl">
           {lang === 'en'

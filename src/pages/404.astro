@@ -4,21 +4,20 @@ import MainLayout from '../layouts/MainLayout.astro';
 
 <MainLayout title="404 - Flag Not Found">
   <section class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center bg-gradient-to-b from-cyber-bg to-cyber-dark px-6 py-12 overflow-hidden">
-    <!-- Efecto sutil de scanlines -->
+    <!-- Subtle scanline effect -->
     <div
       class="pointer-events-none absolute inset-0 opacity-25"
       style="background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.03), rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px);"
     ></div>
 
     <div class="relative z-10 max-w-2xl w-full glass-card rounded-2xl p-8 sm:p-10 flex flex-col items-center text-center border border-cyber-cyan/40 shadow-[0_0_30px_rgba(0,171,240,0.15)]">
-      <!-- Imagen del Golden sin círculo, solo brillo cian en la silueta -->
       <img
         src="/images/Golden_404.png"
         alt="Golden Retriever Hacker - 404"
         class="w-52 h-52 sm:w-800 sm:h-60 mb-4 object-contain opacity-90 drop-shadow-[0_0_25px_rgba(0,171,240,0.5)]"
       />
 
-      <!-- Código de error estilo terminal -->
+      <!-- Error code terminal look -->
       <p class="font-mono text-cyber-cyan text-sm tracking-widest uppercase">
         [ ERR_404 :: TARGET_UNREACHABLE ]
       </p>
@@ -31,7 +30,7 @@ import MainLayout from '../layouts/MainLayout.astro';
         Looks like this route doesn't exist or the asset was moved to another directory. Even our best K-9 unit couldn't sniff it out.
       </p>
 
-      <!-- Botón de retorno -->
+      <!-- return button -->
       <a
         id="home-btn"
         href="/en/"
@@ -42,7 +41,7 @@ import MainLayout from '../layouts/MainLayout.astro';
     </div>
   </section>
 
-  <!-- Script para adaptar el idioma según la URL fallida o la página anterior -->
+  <!-- Script to adapt the language based on the failed URL or the previous page -->
   <script>
     function localize404() {
       const path = window.location.pathname;

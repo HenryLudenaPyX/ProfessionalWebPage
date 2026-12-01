@@ -15,11 +15,11 @@ const hero = heroContent[lang];
 
 <MainLayout title={t('nav.home')}>
   <section class="relative min-h-[calc(100vh-5rem)] flex items-center bg-gradient-to-r from-cyber-bg via-cyber-bg to-cyber-deep overflow-hidden">
-    <!-- Capa de fondo: Foto a la derecha de arriba a abajo con tinte cian -->
+    <!-- Background layer: Photo on the right, from top to bottom, with a cyan tint -->
     <div
       class="pointer-events-none select-none absolute inset-y-0 right-0 w-full lg:w-3/5 flex justify-end items-end z-0 overflow-hidden"
     >
-      <!-- Halo de luz cian detrás de la foto para teñir la transparencia -->
+      <!-- Cyan light halo behind the photo to tint the transparency -->
       <div
         class="absolute inset-0 bg-gradient-to-l from-cyber-cyan/30 via-cyber-cyan/10 to-transparent"
       ></div>
@@ -30,19 +30,19 @@ const hero = heroContent[lang];
         class="relative h-full w-auto max-w-none object-contain object-right-bottom opacity-20 sm:opacity-30 lg:opacity-40 mix-blend-luminosity drop-shadow-[0_0_35px_rgba(0,171,240,0.35)]"
       />
 
-      <!-- Degradado izquierdo para fundir la foto con el fondo detrás de la tarjeta -->
+      <!-- Left-side gradient to blend the photo with the background behind the card -->
       <div
         class="absolute inset-0 bg-gradient-to-r from-cyber-bg via-cyber-bg/40 to-transparent"
       ></div>
     </div>
 
-    <!-- Efecto sutil de scanlines encima del fondo -->
+    <!-- Subtle scanline effect over the background -->
     <div
       class="pointer-events-none absolute inset-0 opacity-25 z-[1]"
       style="background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.03), rgba(255,255,255,0.03) 1px, transparent 1px, transparent 3px);"
     ></div>
 
-    <!-- Contenido principal (Tarjeta tipo terminal a la izquierda) -->
+    <!-- Main content (Terminal-style card on the left) -->
     <div class="relative z-10 max-w-6xl mx-auto px-6 py-12 w-full">
       <div class="max-w-2xl bg-black/55 border border-cyber-cyan/70 rounded-xl p-8 backdrop-blur-md shadow-[0_0_25px_rgba(0,171,240,0.18)]">
         <TypingHero
@@ -52,7 +52,7 @@ const hero = heroContent[lang];
           description={hero.description}
         />
 
-        <!-- Botones CTA -->
+        <!-- CTA Buttons -->
         <div class="mt-8 flex flex-wrap gap-4">
           <a
             href={`/${lang}/projects`}
@@ -70,7 +70,7 @@ const hero = heroContent[lang];
           </a>
         </div>
 
-        <!-- Redes sociales -->
+        <!-- Social Networks -->
         <div class="mt-8 pt-6 border-t border-white/10 flex items-center gap-4 font-mono text-sm">
           <a
             href={socialLinks.github}

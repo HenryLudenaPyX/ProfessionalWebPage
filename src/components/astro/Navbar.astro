@@ -28,7 +28,7 @@ function isActive(href: string) {
     </a>
 
     <nav class="flex items-center gap-4 sm:gap-8">
-      <!-- Enlaces escritorio -->
+      <!-- Desktop links -->
       <ul class="hidden sm:flex items-center gap-6 md:gap-8">
         {navLinks.map((link) => (
           <li>
@@ -49,7 +49,7 @@ function isActive(href: string) {
 
       <LanguageSwitcher />
 
-      <!-- Botón hamburguesa (solo móvil) -->
+      <!-- Burguer Button (For mobile devices) -->
       <button
         id="mobile-menu-btn"
         type="button"
@@ -67,7 +67,7 @@ function isActive(href: string) {
     </nav>
   </div>
 
-  <!-- Menú desplegable móvil -->
+  <!-- Mobile drop-down menu -->
   <div
     id="mobile-menu"
     class="hidden sm:hidden bg-cyber-dark/95 backdrop-blur-lg border-b border-white/10 px-6 py-4"
@@ -111,6 +111,6 @@ function isActive(href: string) {
     btn.onclick = toggleMenu;
   }
 
-  // Se ejecuta en la carga inicial y en cada transición SPA de <ClientRouter />
+  // It's execute in the first charge <ClientRouter />
   document.addEventListener('astro:page-load', setupMobileMenu);
 </script>
